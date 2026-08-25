@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lernen — Dashboard</title>
+<link rel="stylesheet" href="{% static 'css/dash_style.css' %}">
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- ===== Main content ===== -->
+    <main class="dashboard">
+
+      <header class="dash-header">
+        <h1 class="welcome-title">Welcome back, <span id="userNameMain">Mohammad</span> 👋</h1>
+      </header>
+
+      <section class="stats-row">
+        <div class="stat-card">
+          <span class="stat-value" id="statWords">42</span>
+          <span class="stat-label">Words Learned</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statDue">7</span>
+          <span class="stat-label">Due for Review</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statStreak">5🔥</span>
+          <span class="stat-label">Day Streak</span>
+        </div>
+      </section>
+
+      <section class="panel words-panel">
+        <h2 class="panel-title">Words You've Learned</h2>
+        <ul id="wordList" class="word-list">
+          <!-- populated by dash_script.js -->
+        </ul>
+      </section>
+
+      <section class="actions">
+        <a href="/translate/" class="big-btn btn-translate">
+          <span class="btn-icon">🌐</span>
+          <span class="btn-label">Translate</span>
+        </a>
+
+        <a href="/leitner/review/" class="big-btn btn-review">
+          <span class="btn-icon">🧠</span>
+          <span class="btn-label">Leitner Review</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- ===== Sidebar (right side, collapsible) ===== -->
+    <aside class="sidebar" id="sidebar">
+
+      <button id="collapseToggle" class="collapse-toggle" aria-label="Collapse sidebar">
+        <span id="collapseIcon">›</span>
+      </button>
+
+      <div class="profile">
+        <div class="avatar">M</div>
+        <div class="profile-info">
+          <span class="profile-name" id="userName">Mohammad</span>
+          <span class="profile-level" id="userLevel">Early Intermediate</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="/dashboard/" class="nav-item active">
+          <span class="nav-icon">🏠</span> <span class="nav-text">Dashboard</span>
+        </a>
+        <a href="/settings/" class="nav-item">
+          <span class="nav-icon">⚙️</span> <span class="nav-text">Settings</span>
+        </a>
+      </nav>
+
+      <button id="themeToggle" class="theme-switch">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel" class="nav-text">Dark mode</span>
+      </button>
+
+      <div class="sidebar-spacer"></div>
+
+      <form action="/logout/" method="post" class="logout-form">
+        <button type="submit" class="nav-item logout-item">
+          <span class="nav-icon">🚪</span> <span class="nav-text">Logout</span>
+        </button>
+      </form>
+
+    </aside>
+
+  </div>
+
+  <script src="{% static 'js/dash_scripts.js' %}"></script>
+</body>
+</html>
