@@ -21,5 +21,7 @@ from Dashboard.views import DashboardView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("", include("Dashboard.urls")),
+    path('Dashboard', include("Dashboard.urls")),
+    path('',include("Account.urls")),
+    path('Vocabulary/',include("Vocab.urls")),
 ]

@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lernen — Sign Up</title>
+  <link rel="stylesheet" href="{% static 'css/auth_style.css' %}">
+</head>
+<body>
+
+  <button id="themeToggle" class="theme-fab" aria-label="Toggle theme" type="button">
+    <span id="themeIcon">🌙</span>
+  </button>
+
+  <main class="auth-page">
+    <section class="auth-card">
+      <header class="auth-header">
+        <p class="brand">Lernen</p>
+        <h1 class="auth-title">Create your account</h1>
+        <p class="auth-subtitle">Start learning with the Leitner system.</p>
+      </header>
+
+      {% if messages %}
+      <ul class="auth-messages">
+        {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <form method="post" action="/Account/signup/" class="auth-form" novalidate>
+        {% csrf_token %}
+
+        <label class="field">
+          <span class="field-label">Full name</span>
+          <input type="text" name="full_name" autocomplete="name" required placeholder="Your name">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Username</span>
+          <input type="text" name="username" autocomplete="username" required placeholder="Choose a username">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Password</span>
+          <input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Confirm password</span>
+          <input type="password" name="password_confirm" autocomplete="new-password" required minlength="8" placeholder="Repeat password">
+        </label>
+
+        <button type="submit" class="auth-submit">Sign up</button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account?
+        <a href="/Account/signin/">Sign in</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="{% static 'js/auth_scripts.js' %}"></script>
+</body>
+</html>
