@@ -52,16 +52,25 @@ class UserSignInSerializer(serializers.Serializer):
     password = serializers.CharField(
         max_length=120,
         required=True,
-        validators=[Validator.validate_password]
+        write_only=True,
+        style={'input_type': 'password'},
     )
     class Meta:
         model = User
         fields = ('username','password')
 
 class UserSerializer(serializers.ModelSerializer):
+    def validate_streak(self,streak):
+        if streak < 0:
+            raise serializers.ValidationError("Streak must be greater than 0")
+        return streak
+    def validate_learned(self,learned):
+        if learned < 0:
+            raise serializers.ValidationError("Learned must be greater than 0")
+        return learned
     class Meta:
         model = User
-        fields = ('username', 'email')
+        fields = ('username', 'email','streak','learned')
 
 class VocabularyModelSerializer(serializers.ModelSerializer):
     class Meta:

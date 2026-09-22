@@ -29,32 +29,47 @@
       </ul>
       {% endif %}
 
-      <form method="post" action="/Account/signup/" class="auth-form" novalidate>
+      {% if errors %}
+      <ul class="auth-messages">
+        {% for field, field_errors in errors.items %}
+          {% for error in field_errors %}
+          <li class="error">{{ field }}: {{ error }}</li>
+          {% endfor %}
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <form method="post" action="{% url 'signup' %}" id="signupForm" class="auth-form" novalidate>
         {% csrf_token %}
 
         <label class="field">
           <span class="field-label">Full name</span>
-          <input type="text" name="full_name" autocomplete="name" required placeholder="Your name">
+          <input type="text" id="full_name" name="full_name" autocomplete="name" required placeholder="Your name">
+          <span class="field-error" id="full_nameError" aria-live="polite"></span>
         </label>
 
         <label class="field">
           <span class="field-label">Email</span>
-          <input type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+          <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com">
+          <span class="field-error" id="emailError" aria-live="polite"></span>
         </label>
 
         <label class="field">
           <span class="field-label">Username</span>
-          <input type="text" name="username" autocomplete="username" required placeholder="Choose a username">
+          <input type="text" id="username" name="username" autocomplete="username" required placeholder="Choose a username">
+          <span class="field-error" id="usernameError" aria-live="polite"></span>
         </label>
 
         <label class="field">
           <span class="field-label">Password</span>
-          <input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+          <input type="password" id="password" name="password" autocomplete="new-password" required placeholder="At least 8 characters">
+          <span class="field-error" id="passwordError" aria-live="polite"></span>
         </label>
 
         <label class="field">
           <span class="field-label">Confirm password</span>
-          <input type="password" name="password_confirm" autocomplete="new-password" required minlength="8" placeholder="Repeat password">
+          <input type="password" id="password2" name="password2" autocomplete="new-password" required placeholder="Repeat password">
+          <span class="field-error" id="password2Error" aria-live="polite"></span>
         </label>
 
         <button type="submit" class="auth-submit">Sign up</button>
@@ -62,11 +77,13 @@
 
       <p class="auth-footer">
         Already have an account?
-        <a href="/Account/signin/">Sign in</a>
+        <a href="{% url 'signin' %}">Sign in</a>
       </p>
     </section>
   </main>
 
+  <script src="{% static 'js/form_utils.js' %}"></script>
+  <script src="{% static 'js/signup.js' %}"></script>
   <script src="{% static 'js/auth_scripts.js' %}"></script>
 </body>
 </html>

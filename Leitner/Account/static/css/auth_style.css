@@ -164,6 +164,21 @@ body {
   opacity: 0.75;
 }
 
+.field.error input {
+  border-color: var(--danger);
+}
+
+.field-error {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--danger);
+  min-height: 1.1em;
+}
+
+.field-error.show {
+  display: block;
+}
+
 .auth-submit {
   margin-top: 8px;
   width: 100%;

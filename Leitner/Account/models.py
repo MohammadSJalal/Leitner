@@ -26,6 +26,8 @@ class User(AbstractBaseUser,PermissionsMixin):
     username = models.CharField(max_length=100,unique=True)
     email = models.EmailField(max_length=100)
     password = models.CharField(max_length=120)
+    streak = models.IntegerField(default=0)
+    learned = models.IntegerField(default=0)
     is_staff = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
     objects = UserManager()

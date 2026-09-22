@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lernen — Sign In</title>
+  <link rel="stylesheet" href="{% static 'css/auth_style.css' %}">
+</head>
+<body>
+
+  <button id="themeToggle" class="theme-fab" aria-label="Toggle theme" type="button">
+    <span id="themeIcon">🌙</span>
+  </button>
+
+  <main class="auth-page">
+    <section class="auth-card">
+      <header class="auth-header">
+        <p class="brand">Lernen</p>
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-subtitle">Sign in to continue learning.</p>
+      </header>
+
+      {% if messages %}
+      <ul class="auth-messages">
+        {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if error %}
+      <ul class="auth-messages">
+        <li class="error">{{ error }}</li>
+      </ul>
+      {% endif %}
+
+      <form method="post" action="{% url 'signin' %}" id="signinForm" class="auth-form" novalidate>
+        {% csrf_token %}
+
+        <label class="field">
+          <span class="field-label">Username</span>
+          <input type="text" id="username" name="username" autocomplete="username" required placeholder="Your username">
+          <span class="field-error" id="usernameError" aria-live="polite"></span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Password</span>
+          <input type="password" id="password" name="password" autocomplete="current-password" required placeholder="Your password">
+          <span class="field-error" id="passwordError" aria-live="polite"></span>
+        </label>
+
+        <button type="submit" class="auth-submit">Sign in</button>
+      </form>
+
+      <p class="auth-footer">
+        Don't have an account?
+        <a href="{% url 'signup' %}">Sign up</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="{% static 'js/form_utils.js' %}"></script>
+  <script src="{% static 'js/signin.js' %}"></script>
+  <script src="{% static 'js/auth_scripts.js' %}"></script>
+</body>
+</html>
